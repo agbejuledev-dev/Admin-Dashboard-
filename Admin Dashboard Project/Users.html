@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — AdminPanel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+    <div class="logo-text">Admin<span>Panel</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></div>
+    <div class="nav-item">
+      <a href="users.html" class="nav-link active">
+        <i class="fa-solid fa-users"></i><span>Users</span>
+        <span class="badge-pill">1,240</span>
+      </a>
+    </div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span><span class="badge-pill">38</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></div>
+    <div class="nav-section-label">Management</div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-tag"></i><span>Promotions</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-file-invoice"></i><span>Reports</span></a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link" style="color:#ef4444 !important;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a></div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar-placeholder">TD</div>
+      <div class="user-info">
+        <div class="user-name">Tobby Daniel</div>
+        <div class="user-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main-wrapper">
+
+  <!-- TOP NAVBAR -->
+  <nav class="top-navbar">
+    <button class="navbar-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <div class="navbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search users…" />
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-actions">
+      <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+      <button class="nav-icon-btn"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="profile-dropdown">
+        <button class="profile-trigger" id="profileTrigger">
+          <div class="profile-avatar">TD</div>
+          <span class="profile-name">Tobby Daniel</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-menu-custom" id="profileDropdown">
+          <div class="dropdown-header">
+            <div class="d-name">Tobby Daniel</div>
+            <div class="d-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f7839895958eb796939a9e99879699929bd99e98">[email&#160;protected]</a></div>
+          </div>
+          <a href="#" class="dropdown-item-custom"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="settings.html" class="dropdown-item-custom"><i class="fa-solid fa-gear"></i> Settings</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item-custom danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div>
+        <h1>Users</h1>
+        <p class="subtitle">Manage your 1,240 registered users</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary-custom"><i class="fa-solid fa-download"></i> Export CSV</button>
+        <button class="btn-primary-custom"><i class="fa-solid fa-user-plus"></i> Add User</button>
+      </div>
+    </div>
+
+    <!-- Mini stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+      <div class="stat-card blue">
+        <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="card-label">Total Users</div>
+        <div class="card-value">1,240</div>
+        <div class="card-change up"><i class="fa-solid fa-arrow-trend-up"></i> +134 <span>this month</span></div>
+      </div>
+      <div class="stat-card green">
+        <div class="card-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="card-label">Active</div>
+        <div class="card-value">1,048</div>
+        <div class="card-change up"><i class="fa-solid fa-arrow-trend-up"></i> 84.5% <span>of total</span></div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="card-icon"><i class="fa-solid fa-user-clock"></i></div>
+        <div class="card-label">Inactive</div>
+        <div class="card-value">162</div>
+        <div class="card-change down"><i class="fa-solid fa-arrow-trend-down"></i> 13.1% <span>of total</span></div>
+      </div>
+      <div class="stat-card purple">
+        <div class="card-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <div class="card-label">Admins</div>
+        <div class="card-value">12</div>
+        <div class="card-change up"><i class="fa-solid fa-arrow-trend-up"></i> +2 <span>this month</span></div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div style="position:relative;flex:1;max-width:300px;">
+        <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:12px;"></i>
+        <input class="filter-input" style="padding-left:32px;width:100%;" type="text" placeholder="Search by name or email…" />
+      </div>
+      <select class="filter-select">
+        <option value="">All Roles</option>
+        <option>Admin</option>
+        <option>Manager</option>
+        <option>User</option>
+      </select>
+      <select class="filter-select">
+        <option value="">All Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+      <select class="filter-select">
+        <option value="">Sort By</option>
+        <option>Newest</option>
+        <option>Oldest</option>
+        <option>Name A–Z</option>
+      </select>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card-box">
+      <div class="card-box-header">
+        <div>
+          <h3>All Users</h3>
+          <p class="header-sub">Showing 1–10 of 1,240</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="action-btn" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+          <button class="action-btn" title="List view"><i class="fa-solid fa-list"></i></button>
+        </div>
+      </div>
+      <div class="scroll-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" style="accent-color:var(--accent);"/></th>
+              <th>User</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th>Orders</th>
+              <th>Spent</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row template repeated -->
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#3b5bdb;">TD</div>
+                  <div>
+                    <div class="customer-name">Tobby Daniel</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="90e4fff2f2e9d0f1f4fdf9fee0f1fef5fcbef9ff">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge admin">Admin</span></td>
+              <td><span class="online-dot online"></span> <span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">Active</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Jan 12, 2024</td>
+              <td style="font-weight:600;color:var(--text-primary);">—</td>
+              <td><span class="amount-cell">—</span></td>
+              <td>
+                <button class="action-btn" title="View"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del" title="Delete"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#7c3aed;">SN</div>
+                  <div>
+                    <div class="customer-name">Sara Nwosu</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f6c7e6d7e5f7a677e726f737a317c7072">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge manager">Manager</span></td>
+              <td><span class="online-dot online"></span> <span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">Active</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Mar 05, 2024</td>
+              <td style="font-weight:600;color:var(--text-primary);">14</td>
+              <td><span class="amount-cell">$2,340.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#10b981;">JA</div>
+                  <div>
+                    <div class="customer-name">James Adeyemi</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2349424e465063465b424e534f460d404c4e">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge user">User</span></td>
+              <td><span class="online-dot online"></span> <span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">Active</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Aug 21, 2024</td>
+              <td style="font-weight:600;color:var(--text-primary);">7</td>
+              <td><span class="amount-cell">$540.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#ef4444;">KO</div>
+                  <div>
+                    <div class="customer-name">Kemi Okafor</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d060800042d08150c001d0108430e0200">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge user">User</span></td>
+              <td><span class="online-dot offline"></span> <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">Inactive</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Nov 03, 2024</td>
+              <td style="font-weight:600;color:var(--text-primary);">3</td>
+              <td><span class="amount-cell">$189.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#f59e0b;">BM</div>
+                  <div>
+                    <div class="customer-name">Bola Martins</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0765686b6647627f666a776b622964686a">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge user">User</span></td>
+              <td><span class="online-dot online"></span> <span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">Active</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Dec 17, 2024</td>
+              <td style="font-weight:600;color:var(--text-primary);">21</td>
+              <td><span class="amount-cell">$4,120.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#6366f1;">AI</div>
+                  <div>
+                    <div class="customer-name">Amara Ibrahim</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b3d2ded2c1d2f3d6cbd2dec3dfd69dd0dcde">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge manager">Manager</span></td>
+              <td><span class="online-dot online"></span> <span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">Active</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Feb 09, 2025</td>
+              <td style="font-weight:600;color:var(--text-primary);">9</td>
+              <td><span class="amount-cell">$1,890.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#0ea5e9;">DE</div>
+                  <div>
+                    <div class="customer-name">David Eze</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f79396819e93b7928f969a879b92d994989a">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge user">User</span></td>
+              <td><span class="online-dot offline"></span> <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">Inactive</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">May 22, 2025</td>
+              <td style="font-weight:600;color:var(--text-primary);">5</td>
+              <td><span class="amount-cell">$650.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--accent);"/></td>
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar" style="background:#14b8a6;">FO</div>
+                  <div>
+                    <div class="customer-name">Funke Olu</div>
+                    <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b9dfccd7d2dcf9dcc1d8d4c9d5dc97dad6d4">[email&#160;protected]</a></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge user">User</span></td>
+              <td><span class="online-dot online"></span> <span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">Active</span></td>
+              <td style="color:var(--text-muted);font-size:12px;">Jul 30, 2025</td>
+              <td style="font-weight:600;color:var(--text-primary);">2</td>
+              <td><span class="amount-cell">$99.00</span></td>
+              <td>
+                <button class="action-btn"><i class="fa-solid fa-eye"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn del"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid #f0f1f5;flex-wrap:wrap;gap:10px;">
+        <span style="font-size:12px;color:var(--text-muted);">Showing <strong>1–10</strong> of <strong>1,240</strong> users</span>
+        <div style="display:flex;gap:4px;">
+          <button class="action-btn" style="width:30px;height:30px;border:1.5px solid #e5e7eb;border-radius:6px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-chevron-left" style="font-size:11px;"></i></button>
+          <button class="action-btn" style="width:30px;height:30px;background:var(--accent);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">1</button>
+          <button class="action-btn" style="width:30px;height:30px;border:1.5px solid #e5e7eb;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;">2</button>
+          <button class="action-btn" style="width:30px;height:30px;border:1.5px solid #e5e7eb;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;">3</button>
+          <span style="padding:0 6px;display:flex;align-items:center;color:var(--text-muted);font-size:12px;">…</span>
+          <button class="action-btn" style="width:30px;height:30px;border:1.5px solid #e5e7eb;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;">124</button>
+          <button class="action-btn" style="width:30px;height:30px;border:1.5px solid #e5e7eb;border-radius:6px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="main-footer">
+    <span>© 2026 Admin Dashboard &mdash; Built by <strong>Tobby Daniel</strong></span>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const mainWrapper = document.getElementById('main-wrapper');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  let isMobile = () => window.innerWidth < 992;
+  sidebarToggle.addEventListener('click', () => {
+    if (isMobile()) { sidebar.classList.toggle('mobile-open'); sidebarOverlay.classList.toggle('show'); }
+    else  sidebar.cl 
+
+    const searchInput = document.querySelector('.filter-input');
+const rows = document.querySelectorAll('.data-table tbody tr');
+
+searchInput.addEventListener('keyup', function () {
+  const value = this.value.toLowerCase();
+
+  rows.forEach(row => {
+    const name = row.querySelector('.customer-name').textContent.toLowerCase();
+    const email = row.querySelector('.customer-email').textContent.toLowerCase();
+
+    if (name.includes(value) || email.includes(value)) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});

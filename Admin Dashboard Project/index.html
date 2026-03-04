@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AdminPanel</title>
+
+  <!-- Bootstrap 5 -->
+  <!-- Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <!-- Custom -->
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ═══════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════ -->
+<aside id="sidebar">
+
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+    <div class="logo-text">Admin<span>Panel</span></div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+
+    <div class="nav-item">
+      <a href="index.html" class="nav-link active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+    </div>
+    <div class="nav-item">
+      <a href="users.html" class="nav-link">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+        <span class="badge-pill">1,240</span>
+      </a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Orders</span>
+        <span class="badge-pill">38</span>
+      </a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Analytics</span>
+      </a>
+    </div>
+
+    <div class="nav-section-label">Management</div>
+
+    <div class="nav-item">
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-boxes-stacked"></i>
+        <span>Products</span>
+      </a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-tag"></i>
+        <span>Promotions</span>
+      </a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-file-invoice"></i>
+        <span>Reports</span>
+      </a>
+    </div>
+
+    <div class="nav-section-label">Account</div>
+
+    <div class="nav-item">
+      <a href="settings.html" class="nav-link">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+      </a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link" onclick="return false;" style="color:#ef4444 !important;">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Sidebar User -->
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar-placeholder">TD</div>
+      <div class="user-info">
+        <div class="user-name">Tobby Daniel</div>
+        <div class="user-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ═══════════════════════════════════════
+     MAIN WRAPPER
+════════════════════════════════════════ -->
+<div id="main-wrapper">
+
+  <!-- ── TOP NAVBAR ── -->
+  <nav class="top-navbar">
+    <!-- Sidebar toggle -->
+    <button class="navbar-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Search -->
+    <div class="navbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search anything…" />
+    </div>
+
+    <div class="navbar-spacer"></div>
+
+    <div class="navbar-actions">
+      <!-- Dark mode -->
+      <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <!-- Notifications -->
+      <button class="nav-icon-btn" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+
+      <!-- Messages -->
+      <button class="nav-icon-btn" title="Messages">
+        <i class="fa-solid fa-envelope"></i>
+      </button>
+
+      <!-- Profile Dropdown -->
+      <div class="profile-dropdown">
+        <button class="profile-trigger" id="profileTrigger">
+          <div class="profile-avatar">TD</div>
+          <span class="profile-name">Tobby Daniel</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <div class="dropdown-menu-custom" id="profileDropdown">
+          <div class="dropdown-header">
+            <div class="d-name">Tobby Daniel</div>
+            <div class="d-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="94e0fbf6f6edd4f5f0f9fdfae4f5faf1f8bafdfb">[email&#160;protected]</a></div>
+          </div>
+          <a href="#" class="dropdown-item-custom"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="settings.html" class="dropdown-item-custom"><i class="fa-solid fa-gear"></i> Settings</a>
+          <a href="#" class="dropdown-item-custom"><i class="fa-solid fa-circle-question"></i> Help Center</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item-custom danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Wednesday, 4 March 2026 &mdash; Welcome back, Tobby 👋</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary-custom"><i class="fa-solid fa-download"></i> Export</button>
+        <button class="btn-primary-custom"><i class="fa-solid fa-plus"></i> New Order</button>
+      </div>
+    </div>
+
+    <!-- ── STAT CARDS ── -->
+    <div class="stats-grid">
+
+      <!-- Total Users -->
+      <div class="stat-card blue">
+        <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="card-label">Total Users</div>
+        <div class="card-value">1,240</div>
+        <div class="card-change up">
+          <i class="fa-solid fa-arrow-trend-up"></i> +12.4%
+          <span>vs last month</span>
+        </div>
+        <div class="stat-sparkline" style="color: var(--accent);">
+          <span style="height:40%"></span><span style="height:55%"></span>
+          <span style="height:45%"></span><span style="height:70%"></span>
+          <span style="height:60%"></span><span style="height:80%"></span>
+          <span style="height:75%"></span><span style="height:100%"></span>
+        </div>
+      </div>
+
+      <!-- Total Sales -->
+      <div class="stat-card green">
+        <div class="card-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div class="card-label">Total Sales</div>
+        <div class="card-value">8,431</div>
+        <div class="card-change up">
+          <i class="fa-solid fa-arrow-trend-up"></i> +8.1%
+          <span>vs last month</span>
+        </div>
+        <div class="stat-sparkline" style="color: var(--success);">
+          <span style="height:50%"></span><span style="height:65%"></span>
+          <span style="height:40%"></span><span style="height:80%"></span>
+          <span style="height:70%"></span><span style="height:60%"></span>
+          <span style="height:90%"></span><span style="height:100%"></span>
+        </div>
+      </div>
+
+      <!-- Revenue -->
+      <div class="stat-card yellow">
+        <div class="card-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+        <div class="card-label">Revenue</div>
+        <div class="card-value">$12,540</div>
+        <div class="card-change up">
+          <i class="fa-solid fa-arrow-trend-up"></i> +22.5%
+          <span>vs last month</span>
+        </div>
+        <div class="stat-sparkline" style="color: var(--warning);">
+          <span style="height:30%"></span><span style="height:60%"></span>
+          <span style="height:50%"></span><span style="height:75%"></span>
+          <span style="height:65%"></span><span style="height:85%"></span>
+          <span style="height:80%"></span><span style="height:100%"></span>
+        </div>
+      </div>
+
+      <!-- Active Orders -->
+      <div class="stat-card purple">
+        <div class="card-icon"><i class="fa-solid fa-spinner"></i></div>
+        <div class="card-label">Active Orders</div>
+        <div class="card-value">38</div>
+        <div class="card-change down">
+          <i class="fa-solid fa-arrow-trend-down"></i> -3.2%
+          <span>vs last month</span>
+        </div>
+        <div class="stat-sparkline" style="color: var(--info);">
+          <span style="height:80%"></span><span style="height:60%"></span>
+          <span style="height:90%"></span><span style="height:70%"></span>
+          <span style="height:50%"></span><span style="height:65%"></span>
+          <span style="height:55%"></span><span style="height:40%"></span>
+        </div>
+      </div>
+
+    </div>
+    <!-- end stats grid -->
+
+    <!-- ── CONTENT GRID ── -->
+    <div class="content-grid">
+
+      <!-- LEFT: Orders Table + Chart -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+
+        <!-- Revenue Chart -->
+        <div class="card-box analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3>Revenue Overview</h3>
+              <p>Monthly revenue for 2026</p>
+            </div>
+            <select class="filter-select" style="font-size:12px;padding:5px 22px 5px 10px;">
+              <option>2026</option>
+              <option>2025</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <!-- CSS Bar Chart -->
+            <div class="bar-chart">
+              <div class="bar-wrap">
+                <div class="bar" style="height:58%;" title="Jan: $7,250"></div>
+                <div class="bar-label">Jan</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:72%;" title="Feb: $9,000"></div>
+                <div class="bar-label">Feb</div>
+              </div>
+              <div class="bar-wrap active-month">
+                <div class="bar active" style="height:100%;" title="Mar: $12,540"></div>
+                <div class="bar-label">Mar</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:65%;"></div>
+                <div class="bar-label">Apr</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:80%;"></div>
+                <div class="bar-label">May</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:55%;"></div>
+                <div class="bar-label">Jun</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:70%;"></div>
+                <div class="bar-label">Jul</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:45%;"></div>
+                <div class="bar-label">Aug</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:60%;"></div>
+                <div class="bar-label">Sep</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:38%;"></div>
+                <div class="bar-label">Oct</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:25%;"></div>
+                <div class="bar-label">Nov</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:10%; opacity:0.4;"></div>
+                <div class="bar-label">Dec</div>
+              </div>
+            </div>
+            <!-- end bar-chart -->
+            <div class="chart-divider"></div>
+            <div class="chart-legend">
+              <span><span class="leg-dot" style="background:var(--accent);"></span>Revenue 2026</span>
+              <span style="margin-left:auto;font-size:11px;color:var(--text-muted);">Peak: <strong style="color:var(--text-primary);">$12,540</strong> in March</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <div>
+              <h3>Recent Orders</h3>
+              <p class="header-sub">Last 10 transactions</p>
+            </div>
+            <a href="#" class="view-all-link">View all <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+          <div class="scroll-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="order-id">#ORD-7821</span></td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background:#3b5bdb;">JA</div>
+                      <div>
+                        <div class="customer-name">James Adeyemi</div>
+                        <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a5cfc4c8c0d6e5c0ddc4c8d5c9c08bc6cac8">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Mar 04, 2026</td>
+                  <td><span class="badge-status completed">Completed</span></td>
+                  <td><span class="amount-cell">$540.00</span></td>
+                  <td><button class="action-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="order-id">#ORD-7820</span></td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background:#7c3aed;">SN</div>
+                      <div>
+                        <div class="customer-name">Sara Nwosu</div>
+                        <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="621103100322071a030f120e074c010d0f">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Mar 03, 2026</td>
+                  <td><span class="badge-status pending">Pending</span></td>
+                  <td><span class="amount-cell">$229.50</span></td>
+                  <td><button class="action-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="order-id">#ORD-7819</span></td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background:#10b981;">KO</div>
+                      <div>
+                        <div class="customer-name">Kemi Okafor</div>
+                        <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="305b555d59705548515d405c551e535f5d">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Mar 03, 2026</td>
+                  <td><span class="badge-status completed">Completed</span></td>
+                  <td><span class="amount-cell">$1,200.00</span></td>
+                  <td><button class="action-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="order-id">#ORD-7818</span></td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background:#ef4444;">BM</div>
+                      <div>
+                        <div class="customer-name">Bola Martins</div>
+                        <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5735383b3617322f363a273b327934383a">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Mar 02, 2026</td>
+                  <td><span class="badge-status cancelled">Cancelled</span></td>
+                  <td><span class="amount-cell">$89.00</span></td>
+                  <td><button class="action-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="order-id">#ORD-7817</span></td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background:#f59e0b;">AI</div>
+                      <div>
+                        <div class="customer-name">Amara Ibrahim</div>
+                        <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a4c5c9c5d6c5e4c1dcc5c9d4c8c18ac7cbc9">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Mar 01, 2026</td>
+                  <td><span class="badge-status processing">Processing</span></td>
+                  <td><span class="amount-cell">$374.00</span></td>
+                  <td><button class="action-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                </tr>
+                <tr>
+                  <td><span class="order-id">#ORD-7816</span></td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background:#6366f1;">DE</div>
+                      <div>
+                        <div class="customer-name">David Eze</div>
+                        <div class="customer-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="771316011e1337120f161a071b125914181a">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Feb 28, 2026</td>
+                  <td><span class="badge-status completed">Completed</span></td>
+                  <td><span class="amount-cell">$650.00</span></td>
+                  <td><button class="action-btn"><i class="fa-solid fa-ellipsis"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- end scroll-wrap -->
+        </div>
+        <!-- end orders table -->
+
+      </div>
+      <!-- end left column -->
+
+      <!-- RIGHT: Quick Stats -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Top Channels -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <div>
+              <h3>Traffic Sources</h3>
+              <p class="header-sub">This month</p>
+            </div>
+          </div>
+          <div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Organic Search</span><span>42%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:42%;background:var(--accent);"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Direct</span><span>28%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:28%;background:var(--success);"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Social Media</span><span>19%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:19%;background:var(--info);"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Referrals</span><span>11%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:11%;background:var(--warning);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Metrics -->
+        <div class="card-box quick-stats-card">
+          <div class="card-box-header">
+            <div><h3>Quick Metrics</h3></div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-label">
+              <div class="qs-icon" style="background:var(--accent-light);color:var(--accent);"><i class="fa-solid fa-eye"></i></div>
+              Page Views
+            </div>
+            <div class="qs-value">84.2K</div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-label">
+              <div class="qs-icon" style="background:var(--success-light);color:var(--success);"><i class="fa-solid fa-user-plus"></i></div>
+              New Signups
+            </div>
+            <div class="qs-value">134</div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-label">
+              <div class="qs-icon" style="background:var(--warning-light);color:var(--warning);"><i class="fa-solid fa-rotate"></i></div>
+              Churn Rate
+            </div>
+            <div class="qs-value">2.4%</div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-label">
+              <div class="qs-icon" style="background:var(--info-light);color:var(--info);"><i class="fa-solid fa-star"></i></div>
+              Avg Rating
+            </div>
+            <div class="qs-value">4.8 / 5</div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-label">
+              <div class="qs-icon" style="background:var(--danger-light);color:var(--danger);"><i class="fa-solid fa-ticket"></i></div>
+              Open Tickets
+            </div>
+            <div class="qs-value">17</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <div><h3>Recent Activity</h3></div>
+            <a href="#" class="view-all-link">See all</a>
+          </div>
+          <div style="padding:8px 0;">
+            <div style="display:flex;gap:12px;padding:10px 20px;align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--success-light);color:var(--success);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;"><i class="fa-solid fa-check"></i></div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Order #7821 completed</div>
+                <div style="font-size:11px;color:var(--text-muted);">2 minutes ago</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;padding:10px 20px;align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;"><i class="fa-solid fa-user-plus"></i></div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);">New user registered</div>
+                <div style="font-size:11px;color:var(--text-muted);">14 minutes ago</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;padding:10px 20px;align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--danger-light);color:var(--danger);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;"><i class="fa-solid fa-xmark"></i></div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Order #7818 was cancelled</div>
+                <div style="font-size:11px;color:var(--text-muted);">1 hour ago</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;padding:10px 20px;align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--warning-light);color:var(--warning);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;"><i class="fa-solid fa-bell"></i></div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Low stock alert: Item #449</div>
+                <div style="font-size:11px;color:var(--text-muted);">3 hours ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end right column -->
+
+    </div>
+    <!-- end content grid -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- ── FOOTER ── -->
+  <footer class="main-footer">
+    <span>© 2026 Admin Dashboard &mdash; Built by <strong>Tobby Daniel</strong></span>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </footer>
+
+</div>
+<!-- end main wrapper -->
+
+<!-- Bootstrap JS -->
+<script>
+  // ── Sidebar Toggle ──
+  const sidebar = document.getElementById('sidebar');
+  const mainWrapper = document.getElementById('main-wrapper');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+
+  let isMobile = () => window.innerWidth < 992;
+
+  sidebarToggle.addEventListener('click', () => {
+    if (isMobile()) {
+      sidebar.classList.toggle('mobile-open');
+      sidebarOverlay.classList.toggle('show');
+    } else {
+      sidebar.classList.toggle('collapsed');
+      mainWrapper.classList.toggle('expanded');
+    }
+  });
+
+  sidebarOverlay.addEventListener('click', () => {
+    sidebar.classList.remove('mobile-open');
+    sidebarOverlay.classList.remove('show');
+  });
+
+ // ── Dark Mode Toggle ──
+const darkToggle = document.getElementById('darkToggle');
+const html = document.documentElement;
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme) {
+  html.setAttribute('data-theme', savedTheme);
+
+  if (savedTheme === 'dark') {
+    darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+}
+
+// Toggle theme
+darkToggle.addEventListener('click', () => {
+  const currentTheme = html.getAttribute('data-theme');
+
+  if (currentTheme === 'dark') {
+    html.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+    darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+    darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+});

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — AdminPanel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+    <div class="logo-text">Admin<span>Panel</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></div>
+    <div class="nav-item"><a href="users.html" class="nav-link"><i class="fa-solid fa-users"></i><span>Users</span><span class="badge-pill">1,240</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span><span class="badge-pill">38</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></div>
+    <div class="nav-section-label">Management</div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-tag"></i><span>Promotions</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-file-invoice"></i><span>Reports</span></a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="settings.html" class="nav-link active"><i class="fa-solid fa-gear"></i><span>Settings</span></a></div>
+    <div class="nav-item"><a href="#" class="nav-link" style="color:#ef4444 !important;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a></div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar-placeholder">TD</div>
+      <div class="user-info">
+        <div class="user-name">Tobby Daniel</div>
+        <div class="user-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main-wrapper">
+
+  <!-- NAVBAR -->
+  <nav class="top-navbar">
+    <button class="navbar-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <div class="navbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search settings…" />
+    </div>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-actions">
+      <button class="dark-toggle" id="darkToggle"><i class="fa-solid fa-moon"></i></button>
+      <button class="nav-icon-btn"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="profile-dropdown">
+        <button class="profile-trigger" id="profileTrigger">
+          <div class="profile-avatar">TD</div>
+          <span class="profile-name">Tobby Daniel</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-menu-custom" id="profileDropdown">
+          <div class="dropdown-header">
+            <div class="d-name">Tobby Daniel</div>
+            <div class="d-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cabea5a8a8b38aabaea7a3a4baaba4afa6e4a3a5">[email&#160;protected]</a></div>
+          </div>
+          <a href="#" class="dropdown-item-custom"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="settings.html" class="dropdown-item-custom"><i class="fa-solid fa-gear"></i> Settings</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item-custom danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div>
+        <h1>Settings</h1>
+        <p class="subtitle">Manage your account and preferences</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary-custom">Discard Changes</button>
+        <button class="btn-primary-custom"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+      </div>
+    </div>
+
+    <div class="settings-layout">
+
+      <!-- Settings Nav -->
+      <div class="settings-nav">
+        <button class="settings-nav-item active" onclick="showTab('profile',this)">
+          <i class="fa-solid fa-user"></i> Profile
+        </button>
+        <button class="settings-nav-item" onclick="showTab('account',this)">
+          <i class="fa-solid fa-shield-halved"></i> Account & Security
+        </button>
+        <button class="settings-nav-item" onclick="showTab('notifications',this)">
+          <i class="fa-solid fa-bell"></i> Notifications
+        </button>
+        <button class="settings-nav-item" onclick="showTab('appearance',this)">
+          <i class="fa-solid fa-palette"></i> Appearance
+        </button>
+        <button class="settings-nav-item" onclick="showTab('billing',this)">
+          <i class="fa-solid fa-credit-card"></i> Billing
+        </button>
+        <button class="settings-nav-item" onclick="showTab('integrations',this)">
+          <i class="fa-solid fa-plug"></i> Integrations
+        </button>
+        <div class="dropdown-divider" style="margin:8px 0;"></div>
+        <button class="settings-nav-item" style="color:var(--danger);">
+          <i class="fa-solid fa-trash"></i> Delete Account
+        </button>
+      </div>
+
+      <!-- Settings Panels -->
+      <div>
+
+        <!-- PROFILE TAB -->
+        <div id="tab-profile">
+          <div class="card-box" style="padding:24px;margin-bottom:16px;">
+            <div class="settings-section">
+              <div class="settings-section-title">Profile Information</div>
+              <div class="settings-section-sub">Update your personal details and public profile.</div>
+
+              <div class="avatar-upload-area">
+                <div class="avatar-preview">TD</div>
+                <div class="avatar-actions">
+                  <button class="btn-secondary-custom" style="font-size:12px;padding:7px 14px;"><i class="fa-solid fa-upload"></i> Upload Photo</button>
+                  <span class="note">JPG, PNG or GIF · Max 2MB</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input class="form-control-custom" type="text" value="Tobby" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input class="form-control-custom" type="text" value="Daniel" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input class="form-control-custom" type="email" value="tobby@adminpanel.io" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input class="form-control-custom" type="tel" placeholder="+234 000 000 0000" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Role</label>
+                  <input class="form-control-custom" type="text" value="Super Admin" readonly style="opacity:0.6;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Timezone</label>
+                  <select class="form-control-custom">
+                    <option selected>Africa/Lagos (GMT+1)</option>
+                    <option>UTC (GMT+0)</option>
+                    <option>US/Eastern (GMT-5)</option>
+                    <option>Europe/London (GMT+0)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Bio</label>
+                <textarea class="form-control-custom" rows="3" style="resize:vertical;" placeholder="Tell your team a little about yourself…"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCOUNT TAB -->
+        <div id="tab-account" style="display:none;">
+          <div class="card-box" style="padding:24px;margin-bottom:16px;">
+            <div class="settings-section">
+              <div class="settings-section-title">Change Password</div>
+              <div class="settings-section-sub">We recommend using a strong, unique password.</div>
+
+              <div class="form-group">
+                <label class="form-label">Current Password</label>
+                <input class="form-control-custom" type="password" placeholder="••••••••" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input class="form-control-custom" type="password" placeholder="••••••••" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm Password</label>
+                  <input class="form-control-custom" type="password" placeholder="••••••••" />
+                </div>
+              </div>
+              <button class="btn-primary-custom" style="margin-top:4px;"><i class="fa-solid fa-lock"></i> Update Password</button>
+            </div>
+          </div>
+
+          <div class="card-box" style="padding:24px;">
+            <div class="settings-section">
+              <div class="settings-section-title">Two-Factor Authentication</div>
+              <div class="settings-section-sub">Add an extra layer of security to your account.</div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Authenticator App</div>
+                  <div class="t-sub">Use Google Authenticator or similar apps.</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">SMS Backup</div>
+                  <div class="t-sub">Receive codes via text message as backup.</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS TAB -->
+        <div id="tab-notifications" style="display:none;">
+          <div class="card-box" style="padding:24px;margin-bottom:16px;">
+            <div class="settings-section">
+              <div class="settings-section-title">Email Notifications</div>
+              <div class="settings-section-sub">Control which emails you receive from us.</div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">New Orders</div>
+                  <div class="t-sub">Notify me when a new order is placed.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Order Status Updates</div>
+                  <div class="t-sub">Notify me when an order status changes.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">New User Registrations</div>
+                  <div class="t-sub">Notify me when a new user signs up.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Low Stock Alerts</div>
+                  <div class="t-sub">Notify me when a product is running low.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Weekly Reports</div>
+                  <div class="t-sub">Receive a weekly summary every Monday.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Marketing & Updates</div>
+                  <div class="t-sub">Product news and feature announcements.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPEARANCE TAB -->
+        <div id="tab-appearance" style="display:none;">
+          <div class="card-box" style="padding:24px;margin-bottom:16px;">
+            <div class="settings-section">
+              <div class="settings-section-title">Theme & Display</div>
+              <div class="settings-section-sub">Customize how the dashboard looks for you.</div>
+
+              <div class="form-group">
+                <label class="form-label">Color Theme</label>
+                <div style="display:flex;gap:10px;margin-top:4px;flex-wrap:wrap;">
+                  <div onclick="setAccent('#3b5bdb',this)" style="width:36px;height:36px;border-radius:8px;background:#3b5bdb;cursor:pointer;border:3px solid var(--accent);transition:all 0.2s;" title="Blue"></div>
+                  <div onclick="setAccent('#7c3aed',this)" style="width:36px;height:36px;border-radius:8px;background:#7c3aed;cursor:pointer;border:3px solid transparent;transition:all 0.2s;" title="Purple"></div>
+                  <div onclick="setAccent('#10b981',this)" style="width:36px;height:36px;border-radius:8px;background:#10b981;cursor:pointer;border:3px solid transparent;transition:all 0.2s;" title="Green"></div>
+                  <div onclick="setAccent('#ef4444',this)" style="width:36px;height:36px;border-radius:8px;background:#ef4444;cursor:pointer;border:3px solid transparent;transition:all 0.2s;" title="Red"></div>
+                  <div onclick="setAccent('#f59e0b',this)" style="width:36px;height:36px;border-radius:8px;background:#f59e0b;cursor:pointer;border:3px solid transparent;transition:all 0.2s;" title="Amber"></div>
+                  <div onclick="setAccent('#0ea5e9',this)" style="width:36px;height:36px;border-radius:8px;background:#0ea5e9;cursor:pointer;border:3px solid transparent;transition:all 0.2s;" title="Sky"></div>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Dark Mode</div>
+                  <div class="t-sub">Switch between light and dark interface.</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="darkModeToggleSettings" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Compact Sidebar</div>
+                  <div class="t-sub">Use icon-only sidebar to save screen space.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Reduce Motion</div>
+                  <div class="t-sub">Minimize animations throughout the UI.</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING TAB -->
+        <div id="tab-billing" style="display:none;">
+          <div class="card-box" style="padding:24px;margin-bottom:16px;">
+            <div class="settings-section">
+              <div class="settings-section-title">Current Plan</div>
+              <div class="settings-section-sub">You are on the <strong>Pro Plan</strong> — billed annually.</div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--accent-light);border-radius:var(--radius);border:1.5px solid var(--accent);margin-bottom:16px;">
+                <div>
+                  <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--accent);">Pro Plan</div>
+                  <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">Unlimited users · Priority support · Advanced analytics</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text-primary);">$49<span style="font-size:13px;color:var(--text-muted);font-weight:400;">/mo</span></div>
+                  <div style="font-size:11px;color:var(--text-muted);">Renews Apr 1, 2026</div>
+                </div>
+              </div>
+              <button class="btn-secondary-custom"><i class="fa-solid fa-arrow-up"></i> Upgrade Plan</button>
+              <button class="btn-secondary-custom" style="margin-left:8px;color:var(--danger);border-color:var(--danger);">Cancel Subscription</button>
+            </div>
+          </div>
+
+          <div class="card-box" style="padding:24px;">
+            <div class="settings-section-title" style="margin-bottom:4px;">Payment Method</div>
+            <div class="settings-section-sub">Manage your payment details.</div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid #e5e7eb;border-radius:var(--radius-sm);margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:40px;height:26px;background:#1a1f6e;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+                  <i class="fa-brands fa-cc-visa" style="color:#fff;font-size:18px;"></i>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Visa ending in 4242</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Expires 08 / 2028</div>
+                </div>
+              </div>
+              <span class="badge-status completed">Default</span>
+            </div>
+            <button class="btn-secondary-custom" style="font-size:12px;"><i class="fa-solid fa-plus"></i> Add Payment Method</button>
+          </div>
+        </div>
+
+        <!-- INTEGRATIONS TAB -->
+        <div id="tab-integrations" style="display:none;">
+          <div class="card-box" style="padding:24px;">
+            <div class="settings-section-title" style="margin-bottom:4px;">Connected Apps</div>
+            <div class="settings-section-sub">Manage third-party integrations.</div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid #e5e7eb;border-radius:var(--radius-sm);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:36px;height:36px;border-radius:8px;background:#ea4335;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;"><i class="fa-brands fa-google"></i></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Google Analytics</div>
+                    <div style="font-size:11px;color:var(--success);">Connected · Last sync 2h ago</div>
+                  </div>
+                </div>
+                <button class="btn-secondary-custom" style="font-size:12px;padding:6px 14px;color:var(--danger);border-color:var(--danger);">Disconnect</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid #e5e7eb;border-radius:var(--radius-sm);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:36px;height:36px;border-radius:8px;background:#635bff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;"><i class="fa-brands fa-stripe-s"></i></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Stripe Payments</div>
+                    <div style="font-size:11px;color:var(--success);">Connected · Live mode</div>
+                  </div>
+                </div>
+                <button class="btn-secondary-custom" style="font-size:12px;padding:6px 14px;color:var(--danger);border-color:var(--danger);">Disconnect</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px dashed #e5e7eb;border-radius:var(--radius-sm);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:36px;height:36px;border-radius:8px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px;"><i class="fa-brands fa-slack"></i></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Slack Alerts</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Not connected</div>
+                  </div>
+                </div>
+                <button class="btn-primary-custom" style="font-size:12px;padding:6px 14px;"><i class="fa-solid fa-plug"></i> Connect</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px dashed #e5e7eb;border-radius:var(--radius-sm);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:36px;height:36px;border-radius:8px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px;"><i class="fa-brands fa-mailchimp"></i></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Mailchimp</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Not connected</div>
+                  </div>
+                </div>
+                <button class="btn-primary-custom" style="font-size:12px;padding:6px 14px;"><i class="fa-solid fa-plug"></i> Connect</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end panels -->
+
+    </div>
+    <!-- end settings layout -->
+
+  </main>
+
+  <footer class="main-footer">
+    <span>© 2026 Admin Dashboard &mdash; Built by <strong>Tobby Daniel</strong></span>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Sidebar
+  const sidebar = document.getElementById('sidebar');
+  const mainWrapper = document.getElementById('main-wrapper');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  let isMobile = () => window.innerWidth < 992;
+  sidebarToggle.addEventListener('click', () => {
+    if (isMobile()) { sidebar.classList.toggle('mobile-open'); sidebarOverlay.classList.toggle('show'); }
+    else { sidebar.classList.toggle('collapsed'); mainWrapper.classList.toggle('expanded'); }
+  });
+  sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  const darkModeSettings = document.getElementById('darkModeToggleSettings');
+  const html = document.documentElement;
+  function applyTheme(dark) {
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    darkToggle.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    if(darkModeSettings) darkModeSettings.checked = dark;
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem('theme') === 'dark') applyTheme(true);
+  darkToggle.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') !== 'dark'));
+  if(darkModeSettings) darkModeSettings.addEventListener('change', () => applyTheme(darkModeSettings.checked));
+
+  // Profile dropdown
+  const profileTrigger = document.getElementById('profileTrigger');
+  const profileDropdown = document.getElementById('profileDropdown');
+  profileTrigger.addEventListener('click', (e) => { e.stopPropagation(); profileDropdown.classList.toggle('show'); });
+  document.addEventListener('click', () => profileDropdown.classList.remove('show'));
+
+  // Settings tabs
+  function showTab(tab, btn) {
+    document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display='none');
+    document.getElementById('tab-' + tab).style.display = 'block';
+    document.querySelectorAll('.settings-nav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Accent color picker
+function setAccent(color, el) {
+  document.documentElement.style.setProperty('--accent', color);
+
+  // Save to localStorage
+  localStorage.setItem('accent', color);
+
+  // Remove border highlight
+  document.querySelectorAll('[onclick^="setAccent"]').forEach(box => {
+    box.style.border = '3px solid transparent';
+  });
+
+  // Highlight selected
+  el.style.border = '3px solid var(--accent)';
+}
+
+// Load saved accent
+const savedAccent = localStorage.getItem('accent');
+if (savedAccent) {
+  document.documentElement.style.setProperty('--accent', savedAccent);
+}
